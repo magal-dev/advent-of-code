@@ -8,6 +8,14 @@
        (map first)
        (reduce *)))
 
+(defn multiply-few-three-ids
+  [ids]
+  (->> (frequencies ids)
+       (sort-by second <)
+       (take 3)
+       (map first)
+       (reduce *)))
+
 (def input-day-one [286
                     838
                     996
@@ -2003,3 +2011,4 @@
                     237])
 
 (multiply-top-three-ids input-day-one)
+(multiply-few-three-ids input-day-one)
